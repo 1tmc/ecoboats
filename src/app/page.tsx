@@ -1,8 +1,9 @@
 'use client';
 
 import React, { useState } from 'react';
+import Image from 'next/image';
 import { useRouter } from 'next/navigation';
-import { Anchor, ShieldCheck, ClipboardList, UserCheck, ArrowRight, Lock } from 'lucide-react';
+import { ShieldCheck, ClipboardList, UserCheck, ArrowRight, Lock } from 'lucide-react';
 import { UserRole } from '@/lib/mockData';
 
 export default function SignInPage() {
@@ -20,7 +21,6 @@ export default function SignInPage() {
 
   const handleSignIn = (e: React.FormEvent) => {
     e.preventDefault();
-    // Redirect to the operational dashboard
     router.push('/dashboard');
   };
 
@@ -32,10 +32,16 @@ export default function SignInPage() {
 
       <div className="max-w-md w-full bg-white rounded-3xl shadow-xl border border-slate-200/80 p-8 relative z-10">
         
-        {/* Brand Header */}
+        {/* Brand Header with dashboardlogo.png */}
         <div className="text-center mb-8">
-          <div className="w-14 h-14 bg-brand-dark text-brand-lime rounded-2xl flex items-center justify-center mx-auto mb-3 shadow-md">
-            <Anchor className="w-8 h-8" />
+          <div className="w-16 h-16 relative mx-auto mb-3">
+            <Image 
+              src="/dashboardlogo.png" 
+              alt="Eco Boats Logo" 
+              fill 
+              className="object-contain"
+              priority
+            />
           </div>
           <h1 className="text-2xl font-black text-brand-dark tracking-tight">Eco Boats</h1>
           <p className="text-xs font-bold text-brand-lime uppercase tracking-widest mt-0.5">Amsterdam • Staff Portal</p>

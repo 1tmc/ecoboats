@@ -1,14 +1,21 @@
 'use client';
 
 import React, { useState } from 'react';
+import { usePathname } from 'next/navigation';
 import { Sidebar } from '@/components/Sidebar';
 import { UserRole } from '@/lib/mockData';
 import { Menu } from 'lucide-react';
 
 export function ClientLayout({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
   const [isCollapsed, setIsCollapsed] = useState(false);
   const [currentRole, setCurrentRole] = useState<UserRole>('operations');
+
+  // Hide Sidebar and Header completely on the sign-in / login page
+  if (pathname === '/') {
+    return <main className="min-h-screen w-full">{children}</main>;
+  }
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 flex">
